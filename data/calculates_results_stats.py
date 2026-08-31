@@ -79,8 +79,8 @@ def calculates_results_stats(results_dic):
         if values[2] == 1:
             results_stats_dic['n_match'] += 1
 
-        # Counts correctly classified breeds (both match AND is-a-dog)
-        if sum(values[3:]) == 2:
+        # Counts correctly classified breeds (label match AND both flagged as dog)
+        if values[2] == 1 and values[3] == 1 and values[4] == 1:
             results_stats_dic['n_correct_breed'] += 1
 
         # Counts dog images and correctly classified dogs
