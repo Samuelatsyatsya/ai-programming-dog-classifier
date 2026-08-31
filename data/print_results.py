@@ -26,11 +26,6 @@
 #         This function does not output anything other than printing a summary
 #         of the final results.
 ##
-# TODO 6: Define print_results function below, specifically replace the None
-#       below by the function definition of the print_results function.
-#       Notice that this function doesn't to return anything because it
-#       prints a summary of the results using results_dic and results_stats_dic
-#
 def print_results(results_dic, results_stats_dic, model,
                   print_incorrect_dogs = False, print_incorrect_breed = False):
     """
@@ -62,4 +57,31 @@ def print_results(results_dic, results_stats_dic, model,
     Returns:
            None - simply printing results.
     """
-    None
+    print("\n\n*** Results Summary for CNN Model Architecture", model.upper(), "***")
+    print("%20s: %3d" % ('N Images', results_stats_dic['n_images']))
+    print("%20s: %3d" % ('N Dog Images', results_stats_dic['n_dogs_img']))
+    print("%20s: %3d" % ('N Not-Dog Images', results_stats_dic['n_notdogs_img']))
+
+    print(" ")
+    for key in results_stats_dic:
+        if key.startswith('pct'):
+            print("%20s: %5.1f" % (key, results_stats_dic[key]))
+
+    # Prints incorrectly classified dogs / not-dogs if requested
+    if (print_incorrect_dogs and
+            (results_stats_dic['n_correct_dogs'] + results_stats_dic['n_correct_notdogs']
+             != results_stats_dic['n_images'])):
+        print("\nINCORRECT Dog/NOT Dog Assignments:")
+        for key in results_dic:
+            if sum(results_dic[key][3:]) == 1:
+                print("Real: %-26s   Classifier: %-30s" %
+                      (results_dic[key][0], results_dic[key][1]))
+
+    # Prints incorrectly classified breeds if requested
+    if (print_incorrect_breed and
+            (results_stats_dic['n_correct_dogs'] != results_stats_dic['n_correct_breed'])):
+        print("\nINCORRECT Dog Breed Assignment:")
+        for key in results_dic:
+            if (sum(results_dic[key][3:]) == 2 and results_dic[key][2] == 0):
+                print("Real: %-26s   Classifier: %-30s" %
+                      (results_dic[key][0], results_dic[key][1]))
