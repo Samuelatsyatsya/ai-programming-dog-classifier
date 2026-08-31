@@ -38,10 +38,6 @@
 #            pct_correct_notdogs - percentage of correctly classified NON-dogs
 #
 ##
-# TODO 5: Define calculates_results_stats function below, please be certain to replace None
-#       in the return statement with the results_stats_dic dictionary that you create
-#       with this function
-#
 def calculates_results_stats(results_dic):
     """
     Calculates statistics of the results of the program run using classifier's model
@@ -68,6 +64,57 @@ def calculates_results_stats(results_dic):
                      and the previous topic Calculating Results in the class for details
                      on how to calculate the counts and statistics.
     """
-    # Replace None with the results_stats_dic dictionary that you created with
-    # this function
-    return None
+    results_stats_dic = dict()
+
+    results_stats_dic['n_dogs_img'] = 0
+    results_stats_dic['n_match'] = 0
+    results_stats_dic['n_correct_dogs'] = 0
+    results_stats_dic['n_correct_notdogs'] = 0
+    results_stats_dic['n_correct_breed'] = 0
+
+    for key in results_dic:
+        values = results_dic[key]
+
+        # Counts label matches (pet label vs classifier label)
+        if values[2] == 1:
+            results_stats_dic['n_match'] += 1
+
+        # Counts correctly classified breeds (both match AND is-a-dog)
+        if sum(values[3:]) == 2:
+            results_stats_dic['n_correct_breed'] += 1
+
+        # Counts dog images and correctly classified dogs
+        if values[3] == 1:
+            results_stats_dic['n_dogs_img'] += 1
+
+            if values[4] == 1:
+                results_stats_dic['n_correct_dogs'] += 1
+
+        # Counts correctly classified non-dog images
+        else:
+            if values[4] == 0:
+                results_stats_dic['n_correct_notdogs'] += 1
+
+    results_stats_dic['n_images'] = len(results_dic)
+    results_stats_dic['n_notdogs_img'] = (results_stats_dic['n_images'] -
+                                           results_stats_dic['n_dogs_img'])
+
+    results_stats_dic['pct_match'] = (results_stats_dic['n_match'] /
+                                       results_stats_dic['n_images']) * 100.0
+
+    if results_stats_dic['n_dogs_img'] > 0:
+        results_stats_dic['pct_correct_dogs'] = (results_stats_dic['n_correct_dogs'] /
+                                                   results_stats_dic['n_dogs_img']) * 100.0
+        results_stats_dic['pct_correct_breed'] = (results_stats_dic['n_correct_breed'] /
+                                                    results_stats_dic['n_dogs_img']) * 100.0
+    else:
+        results_stats_dic['pct_correct_dogs'] = 0.0
+        results_stats_dic['pct_correct_breed'] = 0.0
+
+    if results_stats_dic['n_notdogs_img'] > 0:
+        results_stats_dic['pct_correct_notdogs'] = (results_stats_dic['n_correct_notdogs'] /
+                                                      results_stats_dic['n_notdogs_img']) * 100.0
+    else:
+        results_stats_dic['pct_correct_notdogs'] = 0.0
+
+    return results_stats_dic
