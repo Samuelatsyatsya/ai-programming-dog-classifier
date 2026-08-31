@@ -31,12 +31,6 @@
 #           label isn't a dog.
 #
 ##
-# TODO 4: Define adjust_results4_isadog function below, specifically replace the None
-#       below by the function definition of the adjust_results4_isadog function.
-#       Notice that this function doesn't return anything because the
-#       results_dic dictionary that is passed into the function is a mutable
-#       data type so no return is needed.
-#
 def adjust_results4_isadog(results_dic, dogfile):
     """
     Adjusts the results dictionary to determine if classifier correctly
@@ -67,4 +61,19 @@ def adjust_results4_isadog(results_dic, dogfile):
     Returns:
            None - results_dic is mutable data type so no return needed.
     """
-    None
+    # Reads dog names from dogfile into a dictionary for quick lookup
+    dognames_dic = dict()
+    with open(dogfile, "r") as infile:
+        for line in infile:
+            line = line.rstrip()
+            if line not in dognames_dic:
+                dognames_dic[line] = 1
+
+    for key in results_dic:
+        pet_label = results_dic[key][0]
+        classifier_label = results_dic[key][1]
+
+        is_dog_pet = 1 if pet_label in dognames_dic else 0
+        is_dog_classifier = 1 if classifier_label in dognames_dic else 0
+
+        results_dic[key].extend([is_dog_pet, is_dog_classifier])
