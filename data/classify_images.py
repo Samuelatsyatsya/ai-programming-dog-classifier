@@ -23,12 +23,6 @@
 # Imports classifier function for using CNN to classify images
 from classifier import classifier
 
-# TODO 3: Define classify_images function below, specifically replace the None
-#       below by the function definition of the classify_images function.
-#       Notice that this function doesn't return anything because the
-#       results_dic dictionary that is passed into the function is a mutable
-#       data type so no return is needed.
-#
 def classify_images(images_dir, results_dic, model):
     """
     Creates classifier labels with classifier function, compares pet labels to
@@ -65,4 +59,24 @@ def classify_images(images_dir, results_dic, model):
      Returns:
            None - results_dic is mutable data type so no return needed.
     """
-    None
+    for key in results_dic:
+        # Classify the image using the specified model architecture
+        model_label = classifier(images_dir + key, model)
+
+        # Format the classifier label to match the pet image label format
+        model_label = model_label.lower().strip()
+
+        pet_label = results_dic[key][0]
+
+        # Checks whether pet_label appears as a whole word (or comma-separated
+        # term) within the classifier label to avoid partial substring matches
+        found = model_label.find(pet_label)
+        if found >= 0:
+            if ((found == 0 or model_label[found - 1] == " ") and
+                    (found + len(pet_label) == len(model_label) or
+                     model_label[found + len(pet_label):found + len(pet_label) + 1] == ",")):
+                results_dic[key].extend([model_label, 1])
+            else:
+                results_dic[key].extend([model_label, 0])
+        else:
+            results_dic[key].extend([model_label, 0])
