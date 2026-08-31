@@ -19,10 +19,6 @@
 # Imports python modules
 from os import listdir
 
-# TODO 2: Define get_pet_labels function below please be certain to replace None
-#       in the return statement with results_dic dictionary that you create
-#       with this function
-#
 def get_pet_labels(image_dir):
     """
     Creates a dictionary of pet labels (results_dic) based upon the filenames
@@ -40,6 +36,24 @@ def get_pet_labels(image_dir):
       List. The list contains for following item:
          index 0 = pet image label (string)
     """
-    # Replace None with the results_dic dictionary that you created with this
-    # function
-    return None
+    # Retrieves filenames from folder
+    filename_list = listdir(image_dir)
+
+    results_dic = dict()
+
+    for filename in filename_list:
+        # Skips hidden system files (e.g. .DS_Store)
+        if filename.startswith('.'):
+            continue
+
+        # Splits filename into words on underscores, dropping the extension
+        word_list = filename.lower().split('_')
+        pet_label_words = [word for word in word_list if word.isalpha()]
+        pet_label = ' '.join(pet_label_words).strip()
+
+        if filename not in results_dic:
+            results_dic[filename] = [pet_label]
+        else:
+            print("Warning: Duplicate files exist in directory:", filename)
+
+    return results_dic
